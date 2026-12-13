@@ -3,7 +3,7 @@
 
 package:
   name: r-rmariadb
-  version: {{ version|replace("-", "_") }}
+  version: '{{ version|replace("-", "_") }}'
 
 source:
   url:
@@ -12,7 +12,7 @@ source:
   sha256: 812fc0143c8f99f605ac026c3f546c462bab3e43fd99d20026244863610fa276
 
 build:
-  number: 0
+  number: 1
   rpaths:
     - lib/R/lib/
     - lib/
