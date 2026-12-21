@@ -12,7 +12,7 @@ source:
   sha256: 812fc0143c8f99f605ac026c3f546c462bab3e43fd99d20026244863610fa276
 
 build:
-  number: 1
+  number: 2
   rpaths:
     - lib/R/lib/
     - lib/
@@ -40,7 +40,7 @@ requirements:
     - {{ posix }}autoconf
     - {{ posix }}automake          # [not win]
     - {{ posix }}automake-wrapper  # [win]
-    - pkg-config
+    - pkgconf
     - {{ posix }}make
     - {{ posix }}coreutils         # [win]
     - {{ posix }}zip               # [win]
@@ -54,7 +54,10 @@ requirements:
     - r-lubridate
     - r-plogr
     - r-rlang
-    - mysql-connector-c
+    - mysql-devel                  # [unix]
+    # mysql_config --libs adds -lz and -lzstd
+    - zlib                         # [unix]
+    - zstd                         # [unix]
   run:
     - r-base
     - r-dbi >=1.1.0
@@ -65,7 +68,6 @@ requirements:
     - r-lubridate
     - r-plogr
     - r-rlang
-    - mysql-connector-c
 
 test:
   requires:
