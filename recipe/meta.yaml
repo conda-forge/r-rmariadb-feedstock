@@ -55,6 +55,9 @@ requirements:
     - r-plogr
     - r-rlang
     - mysql-devel                  # [unix]
+    # mysql_config --libs adds -lz and -lzstd
+    - zlib                         # [unix]
+    - zstd                         # [unix]
   run:
     - r-base
     - r-dbi >=1.1.0
